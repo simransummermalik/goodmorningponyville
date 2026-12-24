@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Morning, Ponyville!</title>
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -70 140 140'%3E%3Cpath d='M0 58C-84 6 -78 -54 -40 -58C-16 -60 -4 -44 0 -32C4 -44 16 -60 40 -58C78 -54 84 6 0 58Z' fill='%23ff6f9f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="dilate" radius="1.8" result="f"/><feColorMatrix in="f" values="0 0 0 0 .15 0 0 0 0 .08 0 0 0 0 .17 0 0 0 1 0" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="d"/></feMerge></filter>
+  <filter id="misprint" x="-6%" y="-6%" width="112%" height="112%"><feOffset in="SourceGraphic" dx="14" dy="-3" result="a"/><feColorMatrix in="a" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset in="SourceGraphic" dx="-14" dy="4" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c"/><feBlend in="r" in2="c" mode="screen"/></filter>
+</svg>
+<div id="fit"><div id="stage">
+  <div id="world"><div id="bg"></div><div id="back"></div><div id="pins"></div><div id="actors"></div><div id="desk"></div><div id="hots"></div></div>
+  <div id="layer"></div>
+  <div id="hud"><div id="dot"></div><div id="bubble"></div><div id="me"></div><div id="tally"></div></div>
+  <div id="task"></div>
+  <div id="box"><div id="who"></div><div id="say"></div><div id="more"></div></div>
+  <div id="choices"></div>
+  <div id="fly"></div>
+  <div id="black"></div>
+  <div id="top"></div>
+  <div id="grain"></div>
+</div></div>
+<script src="js/fontdata.js"></script>
+<script src="js/ponies.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/delivery.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>
