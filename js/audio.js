@@ -95,5 +95,9 @@
     farKnocks(on) { clearInterval(knockT); knockT = null; if (on) knockT = setInterval(() => { if (ok() && Math.random() < .5) S.knock(3, .11, -.5); }, 15000); },
   };
   const sfx = new Proxy(S, { get: (o, k) => (...a) => { if (ok()) try { return o[k](...a); } catch (e) { console.warn('sfx', k, e.message); } } });
-  window.Snd = { init() { init(); if (pend) { const p = pend; ctx.resume().then(() => play(...p)); } }, play, stop, sfx, mute(m) { if (ok()) master.gain.value = m ? 0 : .85; }, get cur() { return cur; }, S };
+  /* recorded noises: hammers, trains, crowds. Nobody has a voice. */
+  const clips = {}; let muted = false; const live = new Set();
+  function clip(n, o) { o = o || {}; if (/auto/.test(location.hash)) return null; try { const a = new Audio('audio/' + n + '.mp3'); a.volume = Math.min(1, o.v == null ? .8 : o.v); a.loop = !!o.loop; a.muted = muted; a.playbackRate = o.rate || 1; live.add(a); a.onended = () => live.delete(a); const p = a.play(); if (p) p.catch(() => live.delete(a)); return a; } catch (e) { return null; } }
+  const hushClips = () => { live.forEach(a => { const s = a.volume / 8; const t = setInterval(() => { a.volume = Math.max(0, a.volume - s); if (a.volume <= .01) { a.pause(); clearInterval(t); live.delete(a); } }, 45); }); };
+  window.Snd = { clip, hushClips, init() { init(); if (pend) { const p = pend; ctx.resume().then(() => play(...p)); } }, play, stop, sfx, mute(m) { muted = m; live.forEach(a => a.muted = m); if (ok()) master.gain.value = m ? 0 : .85; }, get cur() { return cur; }, S };
 })();

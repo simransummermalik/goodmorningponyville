@@ -1,10 +1,12 @@
 # Good Morning, Ponyville!
 
-You're the new editor of the Ponyville newspaper. Everypony is so happy to see you. You pick the headline, crop the photo, and send it out, and the more they love the paper, the more hearts you get.
+You're the new editor of the Ponyville newspaper. You pick the headline, crop the photo, and send it out, and everypony loves you for it.
 
-It looks like a game for kids. It isn't one.
+Then you notice that they believe *everything* you print.
 
-This is a free My Little Pony fan game: a psychological horror story about a small town, a newspaper, and what nice ponies do when they're scared. It takes place over seven days and has four endings.
+This is a free My Little Pony fan game, and it's a horror game. It takes place over seven days and has five endings. Watch `trailer.mp4` for a 30-second look with no spoilers.
+
+**It is not for kids.** It has blood, needles, stitched mouths, body horror, death, and a crowd that turns on its neighbors.
 
 ## How to play
 
@@ -18,20 +20,15 @@ Open `index.html` in Chrome. There's nothing to install, and it works offline.
 | Look at something in the office | Click a **?**, then the red button when you're done |
 | Turn the sound off | The button in the top right corner |
 
-The game saves at the start of each day. To jump to a day, add `#day4` (or any day from 1 to 7) to the end of the address and refresh.
+The game saves at the start of each day. To jump to a day, add `#day4` (or any day from 1 to 7) to the end of the address and refresh. If camera flashes bother you, tick "No camera flashes, please" on the first screen.
 
-**Before you play:** there are no jumpscares or gore. There is mob cruelty, a gentle character who is treated very badly, and some sudden knocking and hammering. If camera flashes bother you, tick "No camera flashes, please" on the first screen.
+## The rules
 
-## The one rule
-
-**The town sees whatever you print. Whatever you crop out, they can't see.**
-
-Everything else follows from that:
-
-- **The headline** decides what the town sees tomorrow.
-- **The crop** decides what it doesn't.
-- **The paper route** gets it to their doors.
-- **Hearts** are how much the town sees *you*. Most of them are gone by morning, so you always need more. The small portrait in the corner colors in as they go up.
+- **The headline:** once the town has read it, they see whatever it says.
+- **The crop:** whatever you cut out of the photo, they can't see, even if it's right in front of them.
+- **The ink** wears off overnight, so there has to be a paper every day.
+- **Hearts** are how much they love you. You need a lot of them.
+- **Your notebook** keeps track of what you don't understand yet. The answers get filled in as you find them.
 
 ---
 
@@ -39,84 +36,86 @@ Everything else follows from that:
 
 **Everything below this line is a spoiler.** Play it first if you can.
 
+## The short version
+
+**You're a changeling.** Changelings eat love, and they wear the shape of a pony you'd be glad to see. You were starving on the Sunday night train when a kind pony gave you half her sandwich. She was on her way to her first day as the editor of the Ponyville Gazette. You ate all the love out of her, put on her face, and took her job. She's in a cocoon behind the sheet in your office, and she's still alive.
+
+You felt so awful about it that you printed one copy of a newspaper, just for yourself. The headline was **YOU ARE A PONY.** You read it, and you believed it.
+
+## The questions everypony asks
+
+**Why can the town be told what to see?**
+The ink is your blood. Anypony who reads something printed in it sees what it says until it wears off. That's why your leg is bandaged on the first morning.
+
+**Why can't anypony see Applejack?**
+She was selling apples at the station on Sunday night, and she saw you get off the train with no face on. So you printed that she'd moved away. Everypony who read it stopped seeing her. Applejack never reads the paper, so it doesn't work on her, and it never worked properly on you because it's your own ink. She's been standing next to her friends all week, shouting.
+
+**Why does everypony turn on Fluttershy?**
+Animals can smell a changeling. Her rabbit screamed on your doorstep, so she went door to door to find out why, and the trail stopped at yours. She was about to tell Twilight. The paper said it was her before she could say it was you. The town thinks it has trapped the changeling, and that it's saving the real Fluttershy.
+
+**Why can't they stop laughing?**
+Your paper said a changeling can't laugh. So everypony laughs, to prove they're real, and nopony dares to be the first one to stop. Old Fetlock stops to take a breath. The crowd closes in on him.
+
+**Why is Rarity sewing mouths?**
+Because they ask her to. A smile that's stitched on can't slip.
+
+**Why are they cutting each other?**
+Your paper said changelings bleed green. If it comes out red, they wait a while and check again.
+
+**Why does everything go grey?**
+That's what it looks like when something has been fed on. The love goes out, and the color goes with it.
+
+**Who is Dot?**
+Your hunger. Nopony else can see or hear her. She isn't evil. She's starving, and she's trying to look after you.
+
+**What are the dreams?**
+They aren't dreams. Princess Luna is hunting the changeling, and she thinks you're a witness, because you were on that train. Each night she takes you back to it and you remember a little more. On Saturday you remember all of it.
+
 ## Day by day
 
-**Monday.** You arrive. Dot, a cheerful little heart, shows you how the job works. Pinkie Pie threw your welcome party a day early and somehow had one plate left over. Fluttershy hides behind your desk and says "yay." It's a slow news day, so Dot suggests you make something up. You print that a rock is a dog, or the sky is green, or everypony is wearing a hat. By the end of the paper route, the whole town believes it.
+**Sunday night.** A train. Somepony you can't see properly gives you half a sandwich.
 
-**Tuesday.** Rarity sees a cowpony hat on your wall and almost says a name. She also mentions that Fluttershy missed their spa day because something was "catching." Apple Bloom comes in to place an ad for her missing big sister. Applejack is standing right behind her. Nopony can see her but you. That night Princess Luna takes you through other ponies' dreams, then shows you your own. It's blank.
+**Monday.** You wake up at your desk. You print something silly, and by evening the whole town believes it. Pinkie can't find her balloon. It's tied to her.
 
-**Wednesday.** Eleven ponies feel ill, with exactly the symptoms you printed, in the order you printed them. Twilight has noticed. She has also noticed that there are six Elements of Harmony and she can only name five. She leaves for the castle to look it up. Fluttershy brings soup for the sick, but nopony will open the door to her. She asks you to print that she's fine. It could just go down by the weather, she says.
+**Tuesday.** Apple Bloom comes to place an ad for her missing sister, who is standing right behind her. You print a little gossip about Fluttershy.
 
-**Thursday.** Rainbow Dash brings a photo of Fluttershy's cottage with the door nailed shut. Fluttershy is in the window, completely normal, pleased to see you, asking if her line is in the paper yet. Dot tells you to crop it closer. Every time you press the button, a board goes up over the window. The headline says **IT USED TO BE FLUTTERSHY.**
+**Wednesday.** Twilight warns you there's a changeling in Ponyville and begs you not to print it. Fluttershy asks if you're safe. You print a list of five ways to tell.
 
-**Friday.** Pinkie can't stop laughing, and then the whole town can't. In the square they all go silent at once, because one of them isn't laughing. That night Pinkie looks through your peephole from the other side and can't see anypony in there.
+**Thursday.** Fluttershy scores five out of five. Your "Crop it!" button nails the boards over her window, and she apologizes for having her hoof in the way.
 
-**Saturday.** The town is reporting itself: neighbors, husbands, teachers. In the drawer you find old front pages from other towns, each one announcing a new editor, and one from Ponyville announcing that Applejack has moved away. Now you can say her name, and she can finally talk to you. You try to print that she's here. What comes out is **SOMEPONY PLEASE COME AND LOOK AT ME.** Then you take the sheet off the mirror.
+**Friday.** The laughing. That night you're hungry, and you go back to Fluttershy's window by yourself.
 
-**Sunday.** The town is outside with lamps. They want one name, and then everypony can go home. It doesn't have to be the right one.
+**Saturday.** Rarity's stitches, Rainbow's wings, and the table in the square. You find the paper you wrote to yourself. Applejack answers your questions. You pull the nails out of the sheet, and it was never a mirror.
 
-## What's really going on
-
-**You aren't really a pony.** In the mirror, your color drains away and there's only an outline that nopony ever filled in. You look like whatever ponies expect to see. Your whole personality is one line from a newspaper: *friendly, punctual, hard to describe.*
-
-**You need to be looked at.** When ponies see you, you exist. When they stop, you fade. So you go from town to town, print yourself a job, and spend a week being loved. Then the town falls apart and there's a train.
-
-**You don't remember doing it before.** Dot does. She isn't evil. She's the part of you that counts who's looking, and she's frightened of the number reaching zero.
-
-**Applejack never left.** She doesn't read the paper, so it doesn't work on her, and she saw what you were on the first night. She wasn't angry. She invited you to supper. You wrote "no room" on her letter and printed that she'd moved away. She has been standing next to her friends and shouting ever since.
-
-**Nopony was ever sick.** Fluttershy was nursing some rabbits. The ponies outside the clinic were in line for ice cream.
+**Sunday.** The town wants a name.
 
 ## The old custom
 
-The office drawer opens a little further as the week goes on. What's inside is easy to miss, but it explains the ending.
+The office drawer opens a little further on most days. What's inside explains how it could have gone.
 
-- **Monday, a recipe card:** supper for nine, but "Set ten. Always set ten."
-- **Tuesday, an almanac page:** valley towns always set one extra plate. Nopony knows who it's for. By morning it's clean. "It is thought to be mice."
-- **Wednesday, the first Gazette ever printed:** WHO IS EATING AT YOUR TABLE? It tells everypony to lock up their supper.
-- **Thursday, a skipping rhyme** the foals sing outside: feed it soup or feed it pie, "or it'll eat the things you tell."
-- **Friday, a letter from the Hollow Shades clinic:** the same symptoms in another town. Everypony there got better, and nopony has opened a door since.
-
-The extra plate was for you, or for something like you. For as long as towns set it, a lonely thing got to be expected somewhere, and it hurt nopony. Then the first newspaper made the plate frightening, and the plates stopped. The hungry thing learned to use the newspaper instead.
-
-Applejack's family never stopped setting it.
+Farm families used to set one extra plate at supper, for whatever was out there and hungry. A supper given freely will feed a changeling, and a fed one never hurt a soul. Then the very first Gazette frightened everypony into locking up their food. Applejack's family never stopped setting the plate. She knew exactly what you were, and she still invited you to supper. You wrote "no room" on her letter.
 
 ## The endings
 
 | Ending | How to get it | What happens |
 |---|---|---|
-| **You were loved.** | On Sunday, print a friend's name | The town turns on them. You get more hearts than ever, and a train to a new town, where Dot asks your name again. |
-| **They learned.** | On Sunday, print nothing | The next morning there's a paper on every doorstep anyway. They don't need you to do it anymore. |
-| **It is thought to be mice.** | On Wednesday, print the kind headline | Nopony gets hurt, and nopony remembers you. You fade. The town forgets the paper, so they can see Applejack again. She can't see you now, but she leaves you a plate every night. |
-| **The whole picture.** | On Sunday, press **Use the whole photo** | You print everything you cut out. Applejack was in every photo, all week. The town takes the boards down, Fluttershy brings you soup, and there's a tenth plate at supper. |
+| **It is thought to be mice.** | On Wednesday, print the kind headline | You stop, and you starve. The ink wears off, they see Applejack, and they find the real editor in time. Nopony dies. Applejack leaves you a plate every night. |
+| **You were loved.** | On Sunday, blame a friend | They believe you. You get back on the train, and somepony kind sits down across from you. |
+| **They learned.** | On Sunday, print nothing | They make their own newspaper. They don't need you anymore. |
+| **The whole picture.** | On Sunday, press **Use the whole photo** | You confess to everything, one photo at a time. You get a room with a lock on the outside, and a plate at supper. |
+| **There was a plate.** | Confess, but only after feeding on Fluttershy until there's nothing left | You told the truth too late. |
 
-The **Use the whole photo** button is there from the very first day. Dot always has a reason you shouldn't press it.
+On Friday you can let go of Fluttershy's hoof whenever you want. On Saturday you can let the real editor out, or finish her. Both choices change Sunday.
 
 ## Things to look for
 
-- Applejack is on the title screen, very small, waving.
-- She's in the uncropped part of every photo. On Thursday she's pulling the boards off as fast as they go up.
-- She's on the paper route all three times.
-- Friday's letter from "Twilight" isn't numbered, and she always numbers her points. It's in the same handwriting as your name badge.
-- The office clock stopped at six. Supper's at six.
-- Whatever you made up on Monday keeps coming back all week. If you chose the rock, check under the table at the last supper.
-- Pinkie's leftover plate on Monday was Applejack's.
-- Rarity can't think what color you are. She works it out in the end.
-
-## Who's who
-
-| Pony | Who they are here |
-|---|---|
-| **You** | The new editor. You choose the name. |
-| **Dot** | Counts the hearts. Loves you. Terrified of zero. |
-| **Applejack** | Honest, so the paper can't fool her. Printed out of sight. |
-| **Fluttershy** | Kind to everypony, and the first one they're afraid of. |
-| **Rainbow Dash** | Loyal to the town, even when it's wrong. |
-| **Rarity** | Gives you a quote so the story won't be about her. |
-| **Pinkie Pie** | Has to keep everypony happy, and can't stop. |
-| **Twilight Sparkle** | Has all the evidence, and it doesn't help. |
-| **Apple Bloom** | Is looking for her sister. |
-| **Princess Luna** | Visits everypony's dreams, and has seen what happened to the last town. |
+- Applejack is in every photo. On Thursday she's pulling the boards off as fast as they go up.
+- She's on the title screen too, very small, waving.
+- The framed photo in the office shows five friends and six ponies' worth of legs.
+- The suitcase has your name on it, and you don't remember packing it. There's a note from somepony's mom inside.
+- Twilight always numbers her points. Friday's letter isn't numbered, and it's in your handwriting.
+- The stain on the sheet gets bigger all week.
+- Whatever you made up on Monday keeps coming back.
 
 ---
 
@@ -127,14 +126,14 @@ It's plain HTML, CSS and JavaScript, with no build step. Edit a file and refresh
 | File | What's in it |
 |---|---|
 | `js/story.js` | All the dialogue, headlines, articles, letters and endings |
-| `js/ponies.js` | How every pony is drawn, plus their expressions |
-| `js/scenes.js` | The rooms, the streets and the photos |
+| `js/ponies.js` | How every pony is drawn, plus expressions and injuries |
+| `js/scenes.js` | The rooms, the streets, the train and the photos |
 | `js/delivery.js` | The paper route |
-| `js/engine.js` | Dialogue, cropping, the newspaper page, saving |
-| `js/audio.js` | All the music and sound, made in code |
-| `js/fontdata.js` | The lettering used inside the photos |
-| `style.css` | Layout and colors |
+| `js/engine.js` | Dialogue, cropping, the newspaper, the notebook, saving |
+| `js/audio.js` | The music and most of the sounds, made in code |
+| `audio/` | Recorded noises: hammers, the train, the crowd |
 | `fonts/` | The fonts |
+| `trailer.mp4` | The 30-second trailer |
 
 A line of dialogue looks like this: who's talking, their expression, and what they say.
 
@@ -144,8 +143,10 @@ await P('pinkie', 'excited', 'HI!');
 
 In dialogue, `*word*` puts a word in italics, `|` adds a short pause, and `{name}` becomes the player's name. Headlines and articles are in `INFO` near the top of `js/story.js`.
 
+**If there's a `.env` file in this folder, don't share it.** It holds a private key, and the game doesn't need it.
+
 It has been tested in Chrome only.
 
 ## Credits
 
-This is an unofficial fan work. My Little Pony and its characters belong to Hasbro, which has no connection to this game. The art, music and sound were made in code for this project. The fonts are free ones from Google Fonts.
+This is an unofficial fan work. My Little Pony and its characters belong to Hasbro, which has no connection to this game. The art and music were made in code for this project. The recorded noises were made with ElevenLabs. The fonts are free ones from Google Fonts.
