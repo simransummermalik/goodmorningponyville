@@ -1,6 +1,6 @@
 /* All sound is synthesised. No audio files. */
 (function () {
-  let ctx, master, rev, musicBus, sfxBus, lp, timer, cur = null, step = 0, next = 0; const plucks = {};
+  let ctx, master, rev, musicVol, musicRev, musicBus, sfxBus, lp, timer, cur = null, step = 0, next = 0; const plucks = {};
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12), N = { C: 0, 'C#': 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
   const note = s => { const m = /^([A-G][#b]?)(\d)$/.exec(s); return 12 * (+m[2] + 1) + N[m[1]]; };
   // "Good Morning" : sixteen bars, eighth notes
@@ -8,15 +8,19 @@
     'B5 . G5 . D5 . G5 .|B5 . A5 G5 . F5 D5 .|E5 . G5 . C6 . B5 A5|G5 . Eb5 . C5 . Eb5 .|D5 . G5 B5 . A5 G5 .|F#5 . A5 . C6 . A5 F#5|G5 . B5 . E5 . C5 .|G5 . . . G4 . . .').split('|').map(b => b.trim().split(/\s+/));
   const CH = [['G2', 'G3 B3 D4'], ['E2', 'G3 B3 E4'], ['C3', 'G3 C4 E4'], ['D3', 'F#3 A3 D4'], ['G2', 'G3 B3 D4'], ['E2', 'G#3 B3 D4'], ['A2', 'A3 C4 E4'], ['D3', 'F#3 C4 D4'], ['G2', 'G3 B3 D4'], ['G2', 'G3 B3 F4'], ['C3', 'G3 C4 E4'], ['C3', 'G3 C4 Eb4'], ['D3', 'G3 B3 D4'], ['D3', 'F#3 C4 D4'], ['C3', 'G3 C4 E4'], ['G2', 'G3 B3 D4']].map(([b, c]) => [note(b), c.split(' ').map(note)]);
 
+  /* the music slider: 1 is how the game was mixed. it moves the music and the low hum, never the effects */
+  let mus = 1; const HUM = { bed: 1 };
+  function setMusic(v) { mus = Math.max(0, v); if (ctx && musicVol) { musicVol.gain.setTargetAtTime(mus, ctx.currentTime, .03); musicRev.gain.setTargetAtTime(mus, ctx.currentTime, .03); } live.forEach(a => { if (a.hum != null) a.volume = Math.min(1, a.hum * mus); }); }
+
   function init() {
     if (ctx) { ctx.resume(); return; }
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 8; comp.connect(ctx.destination);
     master = ctx.createGain(); master.gain.value = .85; master.connect(comp);
-    lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 16000; musicBus = ctx.createGain(); musicBus.gain.value = .5; musicBus.connect(lp); lp.connect(master);
+    lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 16000; musicBus = ctx.createGain(); musicBus.gain.value = .5; musicVol = ctx.createGain(); musicVol.gain.value = mus; musicBus.connect(musicVol); musicVol.connect(lp); lp.connect(master);
     sfxBus = ctx.createGain(); sfxBus.connect(master);
     const len = ctx.sampleRate * 2.4, ir = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
-    rev = ctx.createConvolver(); rev.buffer = ir; const rg = ctx.createGain(); rg.gain.value = .3; rev.connect(rg); rg.connect(master);
+    rev = ctx.createConvolver(); rev.buffer = ir; const rg = ctx.createGain(); rg.gain.value = .3; rev.connect(rg); rg.connect(master); musicRev = ctx.createGain(); musicRev.gain.value = mus; musicRev.connect(rev);
     const send = ctx.createGain(); send.gain.value = .35; lp.connect(send); send.connect(rev);
   }
   const ok = () => ctx && ctx.state !== 'closed';
@@ -46,7 +50,7 @@
           if (!o.solo) { if (e % 4 === 0 && !drop()) pluck(b + (e === 4 ? 7 : 0), t, .75, det, .3); if (e === 2 || e === 6 || e === 7) if (!drop()) c.forEach((m, i) => pluck(m, t + i * .012, .26, det, .5)); if (e % 2 === 0) noise(t, .035, .035, 'highpass', 7000, .5, musicBus); }
         }
       } else if (cur.n === 'box') { const n = MEL[bar][e]; if (n !== '.') bell(note(n) + 12, t, .2, det, 2.4); if (e === 0) bell(CH[bar][1][0], t, .14, det, 3); }
-      else if (cur.n === 'dream') { if (e === 0) { const c = CH[bar]; [c[0] + 12, ...c[1]].forEach((m, i) => { const v = tone('triangle', mtof(m) * Math.pow(2, (i % 2 ? 6 : -6) / 1200), t, spb * 9, .15, musicBus, 0, spb * 3); v.connect(rev); }); } const n = MEL[15 - bar][7 - e]; if (n !== '.' && e % 2 === 0) { bell(note(n) + 12, t, .11, det, 3); } }
+      else if (cur.n === 'dream') { if (e === 0) { const c = CH[bar]; [c[0] + 12, ...c[1]].forEach((m, i) => { const v = tone('triangle', mtof(m) * Math.pow(2, (i % 2 ? 6 : -6) / 1200), t, spb * 9, .15, musicBus, 0, spb * 3); v.connect(musicRev); }); } const n = MEL[15 - bar][7 - e]; if (n !== '.' && e % 2 === 0) { bell(note(n) + 12, t, .11, det, 3); } }
       else if (cur.n === 'drone') { if (e === 0) { [28, 28.15, 35, 40.1].forEach(m => { tone('sawtooth', mtof(m), t, spb * 9, .05, musicBus, 0, spb * 2.5); }); noise(t, spb * 8, .03, 'bandpass', 260 + Math.random() * 500, 6, musicBus); } if (o.beat && (e === 0 || e === 2)) S.heart(e ? .5 : .8, t); }
       step++; next += spb;
     }
@@ -97,7 +101,7 @@
   const sfx = new Proxy(S, { get: (o, k) => (...a) => { if (ok()) try { return o[k](...a); } catch (e) { console.warn('sfx', k, e.message); } } });
   /* recorded noises: hammers, trains, crowds. Nobody has a voice. */
   const clips = {}; let muted = false; const live = new Set();
-  function clip(n, o) { o = o || {}; if (/auto/.test(location.hash)) return null; try { const a = new Audio('audio/' + n + '.mp3'); a.volume = Math.min(1, o.v == null ? .8 : o.v); a.loop = !!o.loop; a.muted = muted; a.playbackRate = o.rate || 1; live.add(a); a.onended = () => live.delete(a); const p = a.play(); if (p) p.catch(() => live.delete(a)); return a; } catch (e) { return null; } }
-  const hushClips = () => { live.forEach(a => { const s = a.volume / 8; const t = setInterval(() => { a.volume = Math.max(0, a.volume - s); if (a.volume <= .01) { a.pause(); clearInterval(t); live.delete(a); } }, 45); }); };
-  window.Snd = { clip, hushClips, init() { init(); if (pend) { const p = pend; ctx.resume().then(() => play(...p)); } }, play, stop, sfx, mute(m) { muted = m; live.forEach(a => a.muted = m); if (ok()) master.gain.value = m ? 0 : .85; }, get cur() { return cur; }, S };
+  function clip(n, o) { o = o || {}; if (/auto/.test(location.hash)) return null; try { const a = new Audio('audio/' + n + '.mp3'); a.volume = Math.min(1, o.v == null ? .8 : o.v); if (HUM[n]) { a.hum = a.volume; a.volume = Math.min(1, a.hum * mus); } a.loop = !!o.loop; a.muted = muted; a.playbackRate = o.rate || 1; live.add(a); a.onended = () => live.delete(a); const p = a.play(); if (p) p.catch(() => live.delete(a)); return a; } catch (e) { return null; } }
+  const hushClips = () => { live.forEach(a => { a.hum = null; const s = a.volume / 8; const t = setInterval(() => { a.volume = Math.max(0, a.volume - s); if (a.volume <= .01) { a.pause(); clearInterval(t); live.delete(a); } }, 45); }); };
+  window.Snd = { clip, hushClips, init() { init(); if (pend) { const p = pend; ctx.resume().then(() => play(...p)); } }, play, stop, sfx, music: setMusic, mute(m) { muted = m; live.forEach(a => a.muted = m); if (ok()) master.gain.value = m ? 0 : .85; }, get cur() { return cur; }, S };
 })();
