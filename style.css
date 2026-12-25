@@ -160,6 +160,8 @@ button:focus-visible,input:focus-visible{outline:5px solid #d9523f;outline-offse
 .view:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 150px 60px #0d0a0f}
 .mroom{position:absolute;inset:0;background:#17121a}
 .mframe{position:absolute;left:470px;top:26px;width:660px;height:850px;border:30px solid #8d6126;outline:6px solid var(--ink);border-radius:330px 330px 0 0/250px 250px 0 0;overflow:hidden;background:#cdb985;box-shadow:0 0 0 8px var(--ink)}
+.mag{animation:mag 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes mag{0%,100%{transform:rotate(-7deg) scaleX(1)}50%{transform:rotate(9deg) scaleX(.86) translateX(3px)}}.reye{transition:translate .16s steps(2)}
+.mframe .refl .lay+.lay{opacity:0;transition:opacity 2.6s ease-in}.mframe .refl .lay.on{opacity:1}
 .mframe .bgm{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#b7a67a 0 34px,#c6b588 34px 74px)}
 .mframe .refl,.mframe .refl{left:-160px;top:90px;width:820px;height:846px}
 .mframe .refl svg{filter:url(#ink);width:100%;height:100%}
